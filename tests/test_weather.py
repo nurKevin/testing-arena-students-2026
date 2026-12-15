@@ -59,3 +59,8 @@ def test_hottest_measurement_with_unique_maximum():
 def test_parse_time_24():
     with pytest.raises(ValueError):
         parse_time("24:00")
+
+def test_parse_time_fuehrende_nullen_optional():
+    assert parse_time("9:05") == 545
+    assert parse_time("09:05") == 545
+    assert parse_time("9:5") == 545
