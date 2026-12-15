@@ -92,3 +92,7 @@ def test_parse_measurement_right_time():
 
 def test_parse_measurement_temperatur_float():
     assert parse_measurement("Köln;12:00;-5.5") == ("Köln", 720, -5.5)
+
+def test_parse_measurement_weird_temperatur():
+    with pytest.raises(ValueError):
+        parse_measurement("Köln;12:34;21:72")
