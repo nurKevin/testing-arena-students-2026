@@ -75,6 +75,6 @@ def test_parse_time_numbers():
 
 # -----------------------------------------------------------------------------------------------------------------------------------------
   
-def test_parse_measurement_threeparts():
-    with pytest.raises(ValueError):
-        parse_measurement("  Düsseldorf  ;  12:12  ;  21.2   ")
+def test_parse_measurement_spaces():
+    def test_parse_measurement_leerzeichen_entfernt():
+        assert parse_measurement("  Düsseldorf  ;  12:12  ;  21.2  ") == ("Düsseldorf", 732, 21.2)
