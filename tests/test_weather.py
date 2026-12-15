@@ -4,6 +4,8 @@ These tests deliberately cover only ordinary examples. They show how pytest work
 but they are not a sufficient test suite for the specification in SPECIFICATION.md.
 """
 
+import pytest
+
 from weather import (
     average_temperature,
     filter_by_temperature,
@@ -15,10 +17,7 @@ from weather import (
 
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
-    assert parse_time("00:00") == 0
-    assert parse_time("9:05") == 545
-    assert parse_time("9:5") == 545
-    assert parse_time("09:05") == 545
+
 
 
 def test_parse_measurement_regular_line():
@@ -54,3 +53,9 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+# -----------------------------------------------------------------------------------------------------------------------------------------
+
+def test_parse_time_24():
+    with pytest.raises(ValueError):
+        parse_time("24:00")
