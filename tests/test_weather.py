@@ -100,3 +100,9 @@ def test_parse_measurement_temperatur_float():
 def test_parse_measurement_weird_temperatur():
     with pytest.raises(ValueError):
         parse_measurement("Köln;12:34;21:72")
+
+def test_parse_measurement_extreme_temperatur():
+    assert parse_measurement("Köln;12:00;999.0") == ("Köln", 720, 999.0)
+
+# -----------------------------------------------------------------------------------------------------------------------------------------
+
