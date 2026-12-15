@@ -80,15 +80,19 @@ def test_parse_measurement_leerzeichen_entfernt():
 
 def test_parse_measurement_drei_parts():
     with pytest.raises(ValueError):
-        parse_measurement("Kölle;12:12;23,7;24")
+        parse_measurement("Kölle;12:12;23.7;24")
 
 def test_parse_measurement_stadt_leer():
     with pytest.raises(ValueError):
         parse_measurement("   ;12:12;21.2")
 
-def test_parse_measurement_right_time():
+def test_parse_measurement_60():
     with pytest.raises(ValueError):
-        parse_measurement("DüssiDorfi;24:60;24.2")
+        parse_measurement("DüssiDorfi;00:60;24.2")
+
+def test_parse_measurement_24():
+    with pytest.raises(ValueError):
+        parse_measurement("DüssiDorfi;24:00;24.2")        
 
 def test_parse_measurement_temperatur_float():
     assert parse_measurement("Köln;12:00;-5.5") == ("Köln", 720, -5.5)
