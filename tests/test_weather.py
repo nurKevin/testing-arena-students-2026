@@ -60,15 +60,15 @@ def test_parse_time_24():
     with pytest.raises(ValueError):
         parse_time("24:00")
 
-# def test_parse_time_60():
-#     with pytest.raises(ValueError):
-#         parse_time("00:60")
+def test_parse_time_60():
+    with pytest.raises(ValueError):
+        parse_time("00:60")
 
-# def test_parse_time_fuehrende_nullen_optional():
-#     assert parse_time("9:05") == 545
-#     assert parse_time("09:05") == 545
-#     assert parse_time("9:5") == 545
+def test_parse_time_fuehrende_nullen_optional():
+    assert parse_time("9:05") == 545
+    assert parse_time("09:05") == 545
+    assert parse_time("9:5") == 545
 
-# def test_parse_time_numbers():
-#     with pytest.raises(ValueError):
-#         parse_time("a4:56")
+def test_parse_time_numbers():
+    with pytest.raises(ValueError):
+        parse_time("a4:56")
