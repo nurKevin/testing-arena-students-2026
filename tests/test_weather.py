@@ -72,3 +72,9 @@ def test_parse_time_fuehrende_nullen_optional():
 def test_parse_time_numbers():
     with pytest.raises(ValueError):
         parse_time("a4:56")
+
+# -----------------------------------------------------------------------------------------------------------------------------------------
+  
+def test_parse_measurement_threeparts():
+    with pytest.raises(ValueError):
+        parse_measurement("Düsseldorf",16)
