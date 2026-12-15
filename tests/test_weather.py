@@ -77,4 +77,4 @@ def test_parse_time_numbers():
   
 def test_parse_measurement_threeparts():
     with pytest.raises(ValueError):
-        parse_measurement("Düsseldorf:12:12:21.2")
+        parse_measurement("  Düsseldorf  ;  12:12  ;  21.2   ")
